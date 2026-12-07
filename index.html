@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untold Archive — Каталог вьетнамской литературы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap&subset=cyrillic,latin-ext,vietnamese" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EFECE6;
+      --text-ink: #141413;
+      --text-muted: #57534E;
+      --border-hairline: #E4E0D8;
+      --accent-lapis: #1B365D;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(248, 247, 244, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-stats {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 16px;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .toc-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-ink);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-nav a:hover {
+      color: var(--accent-lapis);
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .catalog-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      max-width: 72ch;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .author-card,
+    .author-details {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .author-details { padding: 0; }
+
+    .author-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .author-details[open] .author-summary {
+      border-bottom-color: var(--border-hairline);
+    }
+
+    .author-summary::-webkit-details-marker { display: none; }
+
+    .author-heading strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .author-years, .tabular {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .author-body { padding: 18px 24px 24px; }
+
+    .author-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .author-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .author-role {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .author-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .author-bio {
+      margin: 0 0 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .works-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .work-item {
+      padding: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .work-item:target {
+      background: rgba(27, 54, 93, 0.05);
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+
+    .work-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+    }
+
+    .work-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .work-link {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-lapis);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27, 54, 93, 0.28);
+      transition: border-color 0.15s ease;
+    }
+
+    .work-link:hover {
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .work-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-summary {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .authors-grid { grid-template-columns: 1fr; }
+      .work-meta { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://untoldarchive.com/ru/">Untold Archive</a>
+      <div class="header-stats">6 разделов · 29 писателей · 36 произведений</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="hero-kicker">Литературный архив · Сводный указатель</p>
+      <h1 class="hero-title">Каталог вьетнамской литературы</h1>
+      <p class="hero-lead">
+        Систематизированное собрание на русском языке в трёх уровнях: эпохи и литературные разделы Вьетнама от средневековых манифестов до современной прозы, великие писатели и их главные произведения.
+      </p>
+      <nav class="toc-nav" aria-label="Разделы каталога">
+        <a href="#vi-medieval">Раздел I: Древность и средневековье</a>
+        <a href="#vi-nom-poetry">Раздел II: Поэма на номе и голос XVIII века</a>
+        <a href="#vi-golden-age">Раздел III: Нгуен Зу и золотой век классической поэзии</a>
+        <a href="#vi-realism">Раздел IV: Реализм и новая проза</a>
+        <a href="#vi-new-poetry">Раздел V: Новая поэзия и поэзия революции</a>
+        <a href="#vi-contemporary">Раздел VI: Война, обновление и современность</a>
+      </nav>
+    </section>
+
+      <section class="catalog-section" id="vi-medieval">
+        <div class="section-header">
+          <p class="section-kicker">Раздел I · XI–XV века</p>
+          <h2 class="section-title">Древность и средневековье</h2>
+          <p class="section-desc">Литература на ханьвэне и ранней письменности ном: патриотические манифесты, поэзия учёных-чиновников и исторические своды, заложившие основы вьетнамской книжной традиции.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-ly-thuong-kiet">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ли Тхыонг Киет</h3>
+                  <p class="author-role">Полководец и автор патриотической поэзии · <span class="tabular">1019–1105</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Полководец династии Ли, разбивший войска китайской империи Сун; ему традиционно приписывают стихотворение, которое называют первой декларацией независимости Вьетнама.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-nam-quoc-son-ha">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-01.01</span>
+                    <a class="work-link" href="./works/ly-thuong-kiet-nam-quoc-son-ha.html">Южные горы и реки</a>
+                    <span class="work-meta">1077 · Стихотворение-манифест</span>
+                  </div>
+                  <p class="work-summary">Четверостишие на ханьвэне (Nam quốc sơn hà), прозвучавшее во время обороны на реке Нху Нгует: земля юга принадлежит южному государю, а границы предначертаны самим Небом. Авторство традиционно приписывается Ли Тхыонг Киету.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-nguyen-trai">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нгуен Чай</h3>
+                  <p class="author-role">Полководец, государственный деятель и поэт · <span class="tabular">1380–1442</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Соратник Ле Лоя в войне за освобождение от минского владычества, автор политических текстов и первых крупных поэтических сборников на родном языке.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-binh-ngo-dai-cao">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-01.02</span>
+                    <a class="work-link" href="./works/nguyen-trai-binh-ngo-dai-cao.html">Великое провозглашение победы над У</a>
+                    <span class="work-meta">1428 · Политический манифест</span>
+                  </div>
+                  <p class="work-summary">Торжественное воззвание после победы над минскими войсками (Bình Ngô đại cáo): история борьбы, обвинение захватчиков и провозглашение справедливости и заботы о народе основой государства.</p>
+                </li>
+                <li class="work-item" id="work-quoc-am-thi-tap">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-01.03</span>
+                    <a class="work-link" href="./works/nguyen-trai-quoc-am-thi-tap.html">Собрание стихов на родном языке</a>
+                    <span class="work-meta">XV век · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Более двух сотен стихотворений на ном (Quốc âm thi tập) о природе, одиночестве и долге мудреца — один из первых поэтических сборников на вьетнамском языке.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-ngo-si-lien">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нго Ши Льен</h3>
+                  <p class="author-role">Историк при дворе династии Ле · <span class="tabular">XV век</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Придворный учёный, возглавивший работу над сводной историей страны; его труд стал основой вьетнамской историографии.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-dai-viet-su-ky-toan-thu">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-01.04</span>
+                    <a class="work-link" href="./works/ngo-si-lien-dai-viet-su-ky-toan-thu.html">Полный свод исторических записей Дайвьета</a>
+                    <span class="work-meta">1479 · Историческая хроника</span>
+                  </div>
+                  <p class="work-summary">Официальная хроника страны (Đại Việt sử ký toàn thư) на ханьвэне: от легендарных времён до победы Ле Лоя, с оценками правителей и нравственными выводами историка.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="vi-nom-poetry">
+        <div class="section-header">
+          <p class="section-kicker">Раздел II · XVIII век</p>
+          <h2 class="section-title">Поэма на номе и голос XVIII века</h2>
+          <p class="section-desc">Расцвет лирико-эпических поэм на родном языке: тема разлуки, судьбы придворных женщин, свободная и остроумная лирика и острая проза учёного-врача.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-ho-xuan-huong">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Хо Суан Хыонг</h3>
+                  <p class="author-role">Поэтесса, «королева поэзии на ном» · <span class="tabular">ок. 1772 – ок. 1822</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Одна из самых дерзких и остроумных вьетнамских поэтов: двусмысленные стихи на ном, в которых она смеётся над ханжеством и отстаивает достоинство женщины.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-banh-troi-nuoc">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-02.01</span>
+                    <a class="work-link" href="./works/ho-xuan-huong-banh-troi-nuoc.html">Пирожки в воде</a>
+                    <span class="work-meta">рубеж XVIII–XIX вв. · Стихотворение</span>
+                  </div>
+                  <p class="work-summary">Стихотворение-загадка о клёцках из рисовой муки (Bánh trôi nước), за которым скрывается горькая и гордая исповедь женщины, зависящей от чужой воли, но сохранившей чистое сердце.</p>
+                </li>
+                <li class="work-item" id="work-tu-tinh">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-02.02</span>
+                    <a class="work-link" href="./works/ho-xuan-huong-tu-tinh.html">Самоповествование</a>
+                    <span class="work-meta">рубеж XVIII–XIX вв. · Цикл стихотворений</span>
+                  </div>
+                  <p class="work-summary">Три стихотворения (Tự tình) о бессонной ночи, одиночестве и несложившейся судьбе женщины, в которых тоска соседствует с вызовом судьбе.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-dang-tran-con">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Данг Чан Кон</h3>
+                  <p class="author-role">Учёный-конфуцианец, автор оригинала на ханьвэне · <span class="tabular">XVIII век</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Автор «Жалоб жены воина», написанных на ханьвэне; популярный вариант на ном в размере лукбат традиционно приписывается Доан Тхи Дием.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-chinh-phu-ngam">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-02.03</span>
+                    <a class="work-link" href="./works/dang-tran-con-chinh-phu-ngam.html">Жалобы жены воина</a>
+                    <span class="work-meta">ок. 1741 · Лирическая поэма</span>
+                  </div>
+                  <p class="work-summary">Монолог молодой жены, чей муж ушёл на войну (Chinh phụ ngâm): тоска ожидания, страх за любимого и протест против войны, ломающей судьбы семей.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-nguyen-gia-thieu">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нгуен Зя Тхьеу</h3>
+                  <p class="author-role">Придворный и поэт-лирик · <span class="tabular">1741–1798</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Представитель знатного рода, ставший автором одной из самых совершенных элегических поэм вьетнамской классики.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-cung-oan-ngam-khuc">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-02.04</span>
+                    <a class="work-link" href="./works/nguyen-gia-thieu-cung-oan-ngam-khuc.html">Жалобы одалиски</a>
+                    <span class="work-meta">вторая половина XVIII в. · Лирическая поэма</span>
+                  </div>
+                  <p class="work-summary">Размышления придворной дамы, отвергнутой государем (Cung oán ngâm khúc): горечь утраченной красоты, тщета дворцового блеска и буддийские мотивы бренности.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-le-huu-trac">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ле Хыу Чак</h3>
+                  <p class="author-role">Врач, мыслитель и мемуарист · <span class="tabular">1724–1791</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Знаменитый лекарь, оставивший не только медицинские трактаты, но и живое свидетельство о нравах придворного мира своей эпохи.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-thuong-kinh-ky-su">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-02.05</span>
+                    <a class="work-link" href="./works/le-huu-trac-thuong-kinh-ky-su.html">Записки о поездке в столицу</a>
+                    <span class="work-meta">1783 · Путевые записки на ханьвэне</span>
+                  </div>
+                  <p class="work-summary">Дневник врача (Thượng kinh ký sự), вызванного в княжеский дворец Тринь в Тханглонге: острые наблюдения о роскоши и упадке придворной жизни, о болезнях и нравах эпохи.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="vi-golden-age">
+        <div class="section-header">
+          <p class="section-kicker">Раздел III · XIX век</p>
+          <h2 class="section-title">Нгуен Зу и золотой век классической поэзии</h2>
+          <p class="section-desc">Вершина вьетнамской поэзии на ном: роман в стихах «Сказание о Киеу», патриотическая эпика Юга и поздняя лирика конфуцианских учёных.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-nguyen-du">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нгуен Зу</h3>
+                  <p class="author-role">Классик, создатель национальной поэмы · <span class="tabular">1766–1820</span></p>
+                </div>
+                <span class="author-count">3 произв.</span>
+              </header>
+              <p class="author-bio">Учёный и чиновник, переживший крушение династии Ле и смуту Тэйшон; создал поэму, ставшую символом вьетнамского языка и культуры.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-truyen-kieu">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-03.01</span>
+                    <a class="work-link" href="./works/nguyen-du-truyen-kieu.html">Сказание о Киеу</a>
+                    <span class="work-meta">начало XIX в. · Роман в стихах</span>
+                  </div>
+                  <p class="work-summary">Поэма в 3254 стихах размера лукбат (Truyện Kiều): красавица Тхюи Киеу ради спасения отца продаёт себя, проходит через рабство, унижения и скитания и всё же сохраняет нравственную чистоту. Главная книга вьетнамской литературы.</p>
+                </li>
+                <li class="work-item" id="work-van-te-thap-loai-chung-sinh">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-03.02</span>
+                    <a class="work-link" href="./works/nguyen-du-van-te-thap-loai-chung-sinh.html">Заупокойный плач по всем душам</a>
+                    <span class="work-meta">начало XIX в. · Поминальный плач</span>
+                  </div>
+                  <p class="work-summary">Ритуальная элегия (Văn tế thập loại chúng sinh), обращённая к безымянным мёртвым — солдатам, нищим, купцам, куртизанкам: сострадание ко всем, чья жизнь оборвалась безвестно.</p>
+                </li>
+                <li class="work-item" id="work-bac-hanh-tap-luc">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-03.03</span>
+                    <a class="work-link" href="./works/nguyen-du-bac-hanh-tap-luc.html">Записки о путешествии на север</a>
+                    <span class="work-meta">1813–1814 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Около ста тридцати стихотворений на ханьвэне (Bắc hành tạp lục), написанных во время поездки посланником в Китай: размышления о судьбах поэтов и героев прошлого и о страданиях простых людей.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-nguyen-dinh-chieu">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нгуен Динь Тьеу</h3>
+                  <p class="author-role">Слепой поэт Юга · <span class="tabular">1822–1888</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Учитель и лекарь из Южного Вьетнама, ослепший в молодости; в стихах воспел верность долгу, справедливость и сопротивление французской колонизации.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-luc-van-tien">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-03.04</span>
+                    <a class="work-link" href="./works/nguyen-dinh-chieu-luc-van-tien.html">Лук Ван Тиен</a>
+                    <span class="work-meta">середина XIX в. · Поэма</span>
+                  </div>
+                  <p class="work-summary">Поэма-назидание (Lục Vân Tiên) о юном учёном, который защищает слабых, терпит предательство и слепоту, но побеждает благодаря верности и добру; одна из самых любимых книг Южного Вьетнама.</p>
+                </li>
+                <li class="work-item" id="work-van-te-nghia-si-can-giuoc">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-03.05</span>
+                    <a class="work-link" href="./works/nguyen-dinh-chieu-van-te-nghia-si-can-giuoc.html">Погребальная песнь павшим бойцам Кан Зьюок</a>
+                    <span class="work-meta">1861 · Поминальная речь</span>
+                  </div>
+                  <p class="work-summary">Траурная речь в честь ополченцев-крестьян, погибших в бою с французскими войсками (Văn tế nghĩa sĩ Cần Giuộc); первое произведение вьетнамской литературы, воспевающее простых людей как героев.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-nguyen-khuyen">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нгуен Кхуен</h3>
+                  <p class="author-role">Конфуцианский учёный и поэт деревни · <span class="tabular">1835–1909</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Блестящий экзаменационный лауреат, оставивший службу и поселившийся в деревне; в его стихах нежная природа сочетается с горькой иронией.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-thu-dieu">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-03.06</span>
+                    <a class="work-link" href="./works/nguyen-khuyen-thu-dieu.html">Осенняя рыбалка</a>
+                    <span class="work-meta">конец XIX в. · Стихотворение</span>
+                  </div>
+                  <p class="work-summary">Лирическая зарисовка осенней деревни (Thu điếu): маленький пруд, лодка и неподвижная удочка; пейзаж, за которым скрыта печаль отшельника-учёного.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="vi-realism">
+        <div class="section-header">
+          <p class="section-kicker">Раздел IV · 1930–1945 годы</p>
+          <h2 class="section-title">Реализм и новая проза</h2>
+          <p class="section-desc">Рождение современного вьетнамского романа и рассказа: социальная сатира, деревенская трагедия, лиризм городской повседневности и очерк об уходящей старине.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-nguyen-cong-hoan">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нгуен Конг Хоан</h3>
+                  <p class="author-role">Мастер социальной сатиры и реалистической прозы · <span class="tabular">1903–1977</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Один из основоположников критического реализма во вьетнамской прозе; писал о нищете, бесправии и лицемерии колониального общества.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-buoc-duong-cung">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-04.01</span>
+                    <a class="work-link" href="./works/nguyen-cong-hoan-buoc-duong-cung.html">Безвыходный путь</a>
+                    <span class="work-meta">1938 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман (Bước đường cùng) о крестьянине, у которого за долги отнимают землю и разрушают семью: нищета и произвол помещиков шаг за шагом толкают человека к отчаянию.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-ngo-tat-to">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нго Тат То</h3>
+                  <p class="author-role">Писатель, журналист и исследователь · <span class="tabular">1893–1954</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Знаток старой и новой культуры, автор очерков и романов о деревне, непримиримый критик налогового гнёта и сельских порядков.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-tat-den">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-04.02</span>
+                    <a class="work-link" href="./works/ngo-tat-to-tat-den.html">Погасите лампу</a>
+                    <span class="work-meta">1937–1939 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о деревне накануне сбора налогов (Tắt đèn): героиня Тьи Зау готова на всё ради спасения мужа и детей — острое обвинение налоговой системе и местным властям.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-vu-trong-phung">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ву Чонг Фунг</h3>
+                  <p class="author-role">Прозаик, мастер гротеска · <span class="tabular">1912–1939</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель, чья короткая жизнь принесла вьетнамской литературе беспощадные сатирические романы о «европеизации» города.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-so-do">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-04.03</span>
+                    <a class="work-link" href="./works/vu-trong-phung-so-do.html">Счастливый жребий</a>
+                    <span class="work-meta">1936 · Сатирический роман</span>
+                  </div>
+                  <p class="work-summary">Гротескная история уличного мальчишки Суан Ток До (Số đỏ), который благодаря слепому случаю становится «великим реформатором» и героем общества; беспощадная карикатура на моду и нравы Ханоя 1930-х.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-nam-cao">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нам Као</h3>
+                  <p class="author-role">Классик психологического реализма · <span class="tabular">1917–1951</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Писатель-гуманист, автор рассказов о крестьянах и о людях искусства; погиб в 1951 году во время войны Сопротивления.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-chi-pheo">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-04.04</span>
+                    <a class="work-link" href="./works/nam-cao-chi-pheo.html">Тьи Фео</a>
+                    <span class="work-meta">1941 · Рассказ</span>
+                  </div>
+                  <p class="work-summary">Трагедия деревенского бродяги (Chí Phèo), превращённого местным богачом в орудие насилия: одиночество, мимолётная надежда на любовь и страшный финал.</p>
+                </li>
+                <li class="work-item" id="work-lao-hac">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-04.05</span>
+                    <a class="work-link" href="./works/nam-cao-lao-hac.html">Старик Хак</a>
+                    <span class="work-meta">1943 · Рассказ</span>
+                  </div>
+                  <p class="work-summary">Пронзительная история одинокого старика (Lão Hạc), который ради сохранения сыну земли отказывается от лишней еды, продаёт любимого пса и выбирает смерть, чтобы не стать обузой для близких.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-thach-lam">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Тхать Лам</h3>
+                  <p class="author-role">Мастер лирической новеллы · <span class="tabular">1910–1942</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель тонкого психологизма и тихой наблюдательности, внёсший в прозу интонацию мягкого лиризма.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-hai-dua-tre">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-04.06</span>
+                    <a class="work-link" href="./works/thach-lam-hai-dua-tre.html">Двое детей</a>
+                    <span class="work-meta">1937 · Рассказ</span>
+                  </div>
+                  <p class="work-summary">Тихая зарисовка вечера в провинциальном городке (Hai đứa trẻ): две девочки, сестра и брат, терпеливо ждут поезда, который напоминает им о ярком мире за пределами захолустья.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-nguyen-hong">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нгуен Хонг</h3>
+                  <p class="author-role">Писатель городских низов · <span class="tabular">1918–1982</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Автор автобиографической прозы и романов о бедняках Хайфона и Намдиня, писавший с глубоким состраданием к обездоленным.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-nhung-ngay-tho-au">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-04.07</span>
+                    <a class="work-link" href="./works/nguyen-hong-nhung-ngay-tho-au.html">Дни детства</a>
+                    <span class="work-meta">1938 · Автобиографическая повесть</span>
+                  </div>
+                  <p class="work-summary">Воспоминания мальчика из бедной семьи (Những ngày thơ ấu): нищета, жестокость родни, любовь к матери и сострадание к обездоленным.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-nguyen-tuan">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нгуен Туан</h3>
+                  <p class="author-role">Мастер стиля и эссеист · <span class="tabular">1910–1987</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Прозаик и очеркист с изысканным слогом, воспевавший красоту национальной культуры и ушедшего уклада.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-vang-bong-mot-thoi">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-04.08</span>
+                    <a class="work-link" href="./works/nguyen-tuan-vang-bong-mot-thoi.html">Отзвуки былых времён</a>
+                    <span class="work-meta">1940 · Сборник новелл</span>
+                  </div>
+                  <p class="work-summary">Новеллы о каллиграфах, любителях чая и мастерах старого уклада (Vang bóng một thời): тоска по уходящей культуре и изысканная ритуальность быта.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="vi-new-poetry">
+        <div class="section-header">
+          <p class="section-kicker">Раздел V · 1932–1954 годы</p>
+          <h2 class="section-title">Новая поэзия и поэзия революции</h2>
+          <p class="section-desc">Движение «Тхо мой» (Новая поэзия) освободило вьетнамский стих от канонов; затем поэзия обратилась к теме революции и войны сопротивления.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-xuan-dieu">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Суан Зьеу</h3>
+                  <p class="author-role">«Король» новой поэзии · <span class="tabular">1916–1985</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Поэт страстной любви и жажды жизни, одна из центральных фигур движения «Тхо мой».</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-tho-tho">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-05.01</span>
+                    <a class="work-link" href="./works/xuan-dieu-tho-tho.html">Стихи</a>
+                    <span class="work-meta">1938 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Дебютный сборник (Thơ thơ), принёсший автору славу: любовная лирика, восторг перед красотой мира и острое чувство быстротечности времени.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-huy-can">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Хюи Кан</h3>
+                  <p class="author-role">Поэт «космической тоски» · <span class="tabular">1919–2005</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Поэт тонкой философской лирики, чьи ранние стихи наполнены ощущением бесконечности вселенной.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-lua-thieng">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-05.02</span>
+                    <a class="work-link" href="./works/huy-can-lua-thieng.html">Священный огонь</a>
+                    <span class="work-meta">1940 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Сборник печальной философской лирики (Lửa thiêng) о бесконечности вселенной, одиночестве человека и тоске по земной жизни.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-han-mac-tu">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Хан Мак Ты</h3>
+                  <p class="author-role">Поэт-визионер · <span class="tabular">1912–1940</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Яркая и трагическая фигура новой поэзии, соединившая нежную лирику с мистическими и болезненными образами.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-gai-que">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-05.03</span>
+                    <a class="work-link" href="./works/han-mac-tu-gai-que.html">Деревенская девушка</a>
+                    <span class="work-meta">1936 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Первый сборник поэта (Gái quê): простые сельские образы и чистая любовная лирика, ещё далёкая от мистических видений его поздних стихов.</p>
+                </li>
+                <li class="work-item" id="work-day-thon-vi-da">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-05.04</span>
+                    <a class="work-link" href="./works/han-mac-tu-day-thon-vi-da.html">Деревня Ви Зя</a>
+                    <span class="work-meta">1938 · Стихотворение</span>
+                  </div>
+                  <p class="work-summary">Стихотворение-воспоминание о деревне близ Хюэ (Đây thôn Vĩ Dạ): рассвет в саду, лодка на реке Хыонг и вопрос лирического героя, обращённый к далёкой возлюбленной.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-to-huu">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">То Хыу</h3>
+                  <p class="author-role">Поэт революции · <span class="tabular">1920–2002</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Главный поэт вьетнамской революции и войны сопротивления, занимавший высокие государственные посты.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-viet-bac">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-05.05</span>
+                    <a class="work-link" href="./works/to-huu-viet-bac.html">Вьетбак</a>
+                    <span class="work-meta">1954 · Поэма</span>
+                  </div>
+                  <p class="work-summary">Диалог уходящих в Ханой бойцов и остающихся жителей горного района Вьетбак: благодарность народу и память о годах сопротивления.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-ho-chi-minh">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Хо Ши Мин</h3>
+                  <p class="author-role">Государственный деятель и поэт · <span class="tabular">1890–1969</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Лидер вьетнамской революции, автор стихов на ханьвэне и вьетнамском языке, проникнутых духом стойкости.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-nhat-ky-trong-tu">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-05.06</span>
+                    <a class="work-link" href="./works/ho-chi-minh-nhat-ky-trong-tu.html">Тюремный дневник</a>
+                    <span class="work-meta">1942–1943 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Более ста тридцати четверостиший на ханьвэне (Nhật ký trong tù), написанных в китайских тюрьмах: лирика стойкости, наблюдательности и юмора.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="vi-contemporary">
+        <div class="section-header">
+          <p class="section-kicker">Раздел VI · 1970–2008 годы</p>
+          <h2 class="section-title">Война, обновление и современность</h2>
+          <p class="section-desc">Литература после войны и реформ Дой Мой: память о конфликте, критический взгляд на прошлое и настоящее, голос деревни и современное чтение о детстве.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-bao-ninh">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Бао Нинь</h3>
+                  <p class="author-role">Прозаик и ветеран войны · <span class="tabular">род. 1952</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Участник войны, автор одного из самых известных вьетнамских романов о её последствиях.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-noi-buon-chien-tranh">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-06.01</span>
+                    <a class="work-link" href="./works/bao-ninh-noi-buon-chien-tranh.html">Печаль войны</a>
+                    <span class="work-meta">1990 · Роман</span>
+                  </div>
+                  <p class="work-summary">Нелинейное повествование ветерана Киена (Nỗi buồn chiến tranh) о войне и послевоенной жизни: травма памяти, потерянная любовь и невозможность забыть погибших товарищей.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-duong-thu-huong">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Зыонг Тху Хыонг</h3>
+                  <p class="author-role">Прозаик, участница войны · <span class="tabular">род. 1947</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писательница, прошедшая войну в составе фронтовой бригады; её романы вызывали острые споры в обществе.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-tieu-thuyet-vo-de">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-06.02</span>
+                    <a class="work-link" href="./works/duong-thu-huong-tieu-thuyet-vo-de.html">Роман без названия</a>
+                    <span class="work-meta">1991 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман-размышление (Tiểu thuyết vô đề) о разочаровании поколения, прошедшего войну: о цене идеалов и о том, во что превращаются жертвы и вера в мирной жизни.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-nguyen-huy-thiep">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нгуен Хюи Тхьеп</h3>
+                  <p class="author-role">Мастер короткого рассказа эпохи обновления · <span class="tabular">1950–2021</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Один из главных голосов литературы Дой Мой, писавший сжатые, ироничные и многослойные рассказы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-tuong-ve-huu">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-06.03</span>
+                    <a class="work-link" href="./works/nguyen-huy-thiep-tuong-ve-huu.html">Генерал в отставке</a>
+                    <span class="work-meta">1987 · Рассказ</span>
+                  </div>
+                  <p class="work-summary">Рассказ (Tướng về hưu): генерал возвращается из армии домой и сталкивается с мелочностью и корыстью родни; произведение стало символом литературы обновления.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-le-luu">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ле Лыу</h3>
+                  <p class="author-role">Прозаик, певец деревни · <span class="tabular">1942–2022</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель, показавший судьбу крестьянского поколения в эпоху коллективизации и войны.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-thoi-xa-vang">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-06.04</span>
+                    <a class="work-link" href="./works/le-luu-thoi-xa-vang.html">Далёкие времена</a>
+                    <span class="work-meta">1986 · Роман</span>
+                  </div>
+                  <p class="work-summary">Судьба деревенского юноши Саи (Thời xa vắng), чья жизнь ломается из-за браков по расчёту и коллективных догм; роман о цене послушания и личной свободы.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-nguyen-ngoc-tu">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нгуен Нгок Ты</h3>
+                  <p class="author-role">Писательница дельты Меконга · <span class="tabular">род. 1976</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Современная писательница, чьи рассказы и повести посвящены жизни южных деревень и рек.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-canh-dong-bat-tan">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-06.05</span>
+                    <a class="work-link" href="./works/nguyen-ngoc-tu-canh-dong-bat-tan.html">Бескрайнее поле</a>
+                    <span class="work-meta">2005 · Повесть</span>
+                  </div>
+                  <p class="work-summary">Отец с двумя детьми ведёт стадо уток по залитым полям Меконга (Cánh đồng bất tận): в дороге разворачивается драма семьи, лишённой дома и покоя.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-nguyen-nhat-anh">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нгуен Нят Ань</h3>
+                  <p class="author-role">Автор романов о детстве · <span class="tabular">род. 1955</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Один из самых читаемых во Вьетнаме современных писателей, мастер мягкой ностальгической прозы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-cho-toi-xin-mot-ve-di-tuoi-tho">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-06.06</span>
+                    <a class="work-link" href="./works/nguyen-nhat-anh-cho-toi-xin-mot-ve-di-tuoi-tho.html">Дайте мне билет в детство</a>
+                    <span class="work-meta">2008 · Роман</span>
+                  </div>
+                  <p class="work-summary">Лёгкая ностальгическая история (Cho tôi xin một vé đi tuổi thơ) о мире ребёнка, глядя на который взрослые вспоминают собственные шалости и первые разочарования.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-nguyen-minh-chau">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нгуен Минь Тяу</h3>
+                  <p class="author-role">Писатель-новатор военной прозы · <span class="tabular">1930–1989</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Прозаик и критик, расширивший военную прозу за счёт психологизма и размышлений о цене победы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-manh-trang-cuoi-rung">
+                  <div class="work-row">
+                    <span class="work-code">ВЬ-06.07</span>
+                    <a class="work-link" href="./works/nguyen-minh-chau-manh-trang-cuoi-rung.html">Лунный свет на краю леса</a>
+                    <span class="work-meta">1970 · Повесть</span>
+                  </div>
+                  <p class="work-summary">Лирическая повесть (Mảnh trăng cuối rừng), в которой война показана через частные судьбы и внутренние переживания героев, а не через сводки с фронта.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Untold Archive — Собрание вьетнамской литературы</span>
+    <span>© <a href="https://untoldarchive.com/ru/" class="work-link">UntoldArchive.com</a></span>
+  </footer>
+</body>
+</html>
